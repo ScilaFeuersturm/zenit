@@ -5,7 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import auth, chat, contact, equipment, events, notifications, quotes, reviews, services, users, ws
 from app.core.config import settings
-from app.core.database import Base, SessionLocal, engine
+from app.core.database import SessionLocal
+from app.core.migrations import run_migrations
 from app.core.security import hash_password
 from app.models.user import User, UserRole
 
@@ -30,9 +31,9 @@ def _ensure_first_admin() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # create_all alcanza para el MVP con SQLite/Postgres simple; cuando el
-    # esquema empiece a evolucionar en producción, migrar a Alembic.
-    Base.metadata.create_all(bind=engine)
+    # Cambios de esquema: editar el modelo y generar una migración con
+    # `alembic revision --autogenerate -m "..."` desde backend/.
+    run_migrations()
     _ensure_first_admin()
     yield
 

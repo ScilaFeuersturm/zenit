@@ -3,10 +3,10 @@ from typing import Optional
 import enum
 from datetime import datetime
 
-from sqlalchemy import String, Float, Integer, Boolean, DateTime, Enum, Text, func
+from sqlalchemy import String, Integer, Boolean, DateTime, Enum, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
+from app.core.database import Base, Money
 
 
 class ServiceCategory(str, enum.Enum):
@@ -28,7 +28,7 @@ class Service(Base):
     name: Mapped[str] = mapped_column(String(150), nullable=False)
     category: Mapped[ServiceCategory] = mapped_column(Enum(ServiceCategory), nullable=False)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    unit_price: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    unit_price: Mapped[float] = mapped_column(Money, nullable=False, default=0.0)
     price_unit: Mapped[str] = mapped_column(String(50), default="por_evento")  # por_evento, por_hora, por_persona, por_unidad
     stock_total: Mapped[int] = mapped_column(Integer, default=1)  # unidades/equipos disponibles (inventario)
     image_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)

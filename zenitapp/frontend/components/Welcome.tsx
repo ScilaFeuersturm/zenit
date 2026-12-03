@@ -23,7 +23,7 @@ export function Welcome() {
         <Button label="Ingresar a mi cuenta" onPress={() => router.push("/(auth)/login")} />
         <Button label="Crear una cuenta" variant="outline" onPress={() => router.push("/(auth)/register")} />
         <View style={styles.details}><Text style={styles.subtitle}>El universo Zenit</Text>{["Recuerdos en imágenes", "Experiencias para compartir", "Detalles con tu identidad"].map((label) => <Text style={styles.detail} key={label}>✧  {label}</Text>)}</View>
-        <Button label="Conocer más sobre Zenit ↗" variant="secondary" onPress={() => Linking.openURL(SITE_URL || "https://www.instagram.com/zenit_organizacioneventos/")} />
+        <Button label="Conocer más sobre Zenit ↗" variant="secondary" onPress={() => Linking.openURL(SITE_URL || "https://www.instagram.com/zenit_eventosfabulosos/")} />
         <Text style={styles.footer}>Tu idea. Nuestra atención a cada detalle.</Text>
       </ScrollView>
     </SafeAreaView>

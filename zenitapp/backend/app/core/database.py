@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import Numeric, create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 from app.core.config import settings
@@ -10,6 +10,11 @@ connect_args = {"check_same_thread": False} if database_url.startswith("sqlite")
 
 engine = create_engine(database_url, connect_args=connect_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+
+# Montos de dinero: decimal exacto en la base. asdecimal=False devuelve float en
+# Python para no cambiar la API ni los cálculos existentes.
+Money = Numeric(12, 2, asdecimal=False)
 
 
 class Base(DeclarativeBase):
