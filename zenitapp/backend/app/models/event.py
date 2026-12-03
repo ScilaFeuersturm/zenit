@@ -3,10 +3,10 @@ from typing import Optional
 import enum
 from datetime import datetime
 
-from sqlalchemy import String, Float, Integer, DateTime, Enum, Text, ForeignKey, func
+from sqlalchemy import String, Integer, DateTime, Enum, Text, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
+from app.core.database import Base, Money
 
 
 class EventStatus(str, enum.Enum):
@@ -36,7 +36,7 @@ class Event(Base):
     status: Mapped[EventStatus] = mapped_column(
         Enum(EventStatus), default=EventStatus.PENDIENTE, nullable=False
     )
-    total_amount: Mapped[float] = mapped_column(Float, default=0.0)
+    total_amount: Mapped[float] = mapped_column(Money, default=0.0)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
@@ -70,7 +70,7 @@ class EventService(Base):
     event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), nullable=False)
     service_id: Mapped[int] = mapped_column(ForeignKey("services.id"), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, default=1)
-    unit_price: Mapped[float] = mapped_column(Float, nullable=False)
+    unit_price: Mapped[float] = mapped_column(Money, nullable=False)
     was_delivered: Mapped[bool] = mapped_column(default=False)  # servicio efectivamente prestado
 
     event: Mapped["Event"] = relationship("Event", back_populates="services")

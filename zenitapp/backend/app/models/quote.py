@@ -3,10 +3,10 @@ from typing import Optional
 import enum
 from datetime import datetime
 
-from sqlalchemy import String, Float, Integer, DateTime, Enum, Text, ForeignKey, func
+from sqlalchemy import String, Integer, DateTime, Enum, Text, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base
+from app.core.database import Base, Money
 
 
 class QuoteRequestStatus(str, enum.Enum):
@@ -30,7 +30,7 @@ class QuoteRequest(Base):
     guests_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     admin_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    estimated_total: Mapped[float] = mapped_column(Float, default=0.0)
+    estimated_total: Mapped[float] = mapped_column(Money, default=0.0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -52,7 +52,7 @@ class QuoteItem(Base):
     quote_request_id: Mapped[int] = mapped_column(ForeignKey("quote_requests.id"), nullable=False)
     service_id: Mapped[int] = mapped_column(ForeignKey("services.id"), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, default=1)
-    unit_price: Mapped[float] = mapped_column(Float, nullable=False)
+    unit_price: Mapped[float] = mapped_column(Money, nullable=False)
 
     quote_request: Mapped["QuoteRequest"] = relationship("QuoteRequest", back_populates="items")
     service: Mapped["Service"] = relationship("Service", back_populates="quote_items")
