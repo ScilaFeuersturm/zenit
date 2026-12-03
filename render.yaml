@@ -10,10 +10,10 @@ services:
     envVars:
       - key: ENVIRONMENT
         value: production
+      # PostgreSQL en Neon (plan gratuito, sin vencimiento). Se carga a mano en
+      # el Dashboard: zenit-api -> Environment -> DATABASE_URL.
       - key: DATABASE_URL
-        fromDatabase:
-          name: zenit-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: FIRST_ADMIN_EMAIL
@@ -57,10 +57,3 @@ services:
           name: zenit-app
           type: web
           envVarKey: RENDER_EXTERNAL_URL
-databases:
-  - name: zenit-db
-    plan: free
-    region: virginia
-    databaseName: zenit
-    user: zenit
-    ipAllowList: []
